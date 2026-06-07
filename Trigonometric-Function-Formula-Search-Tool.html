@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>三角関数公式検索</title>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+  body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+  input { padding: 8px; width: 70%; }
+  button { padding: 8px 16px; cursor: pointer; }
+  .formula-item { border-bottom: 1px solid #eee; padding: 10px 0; }
+  .formula-name { font-weight: bold; color: #2c3e50; }
+  .formula-content { display: block; margin-top: 5px; font-size: 1.2rem; }
+</style>
+</head>
+<body>
+
+<h1>三角関数公式検索</h1>
+
+<input type="text" id="keyword" placeholder="例: 加法定理, sin, 2倍角">
+<button onclick="searchFormula()">検索</button>
+
+<div id="result"></div>
+
+<script>
+  const formulas = {
+    "sin 定義": "\\sin \\theta = \\frac{\\text{対辺}}{\\text{斜辺}}",
+    "cos 定義": "\\cos \\theta = \\frac{\\text{隣辺}}{\\text{斜辺}}",
+    "tan 定義": "\\tan \\theta = \\frac{\\text{対辺}}{\\text{隣辺}} = \\frac{\\sin \\theta}{\\cos \\theta}",
+    "sin 加法定理": "\\sin(\\alpha + \\beta) = \\sin \\alpha \\cos \\beta + \\cos \\alpha \\sin \\beta",
+    "cos 加法定理": "\\cos(\\alpha + \\beta) = \\cos \\alpha \\cos \\beta - \\sin \\alpha \\sin \\beta",
+    "tan 加法定理": "\\tan(\\alpha + \\beta) = \\frac{\\tan \\alpha + \\tan \\beta}{1 - \\tan \\alpha \\tan \\beta}",
+    "sin 2倍角": "\\sin 2\\theta = 2 \\sin \\theta \\cos \\theta",
+    "cos 2倍角": "\\cos 2\\theta = \\cos^2 \\theta - \\sin^2 \\theta = 1 - 2 \\sin^2 \\theta = 2 \\cos^2 \\theta - 1",
+    "tan 2倍角": "\\tan 2\\theta = \\frac{2 \\tan \\theta}{1 - \\tan^2 \\theta}",
+    "sin 三平方の定理": "\\sin^2 \\theta + \\cos^2 \\theta = 1",
+    "tanとsecの関係": "1 + \\tan^2 \\theta = \\sec^2 \\theta"
+  };
+
+  function searchFormula() {
+    const keyword = document.getElementById('keyword').value.toLowerCase();
+    const resultDiv = document.getElementById('result');
+    resultDiv.innerHTML = "";
+
+    if (!keyword) return;
+
+    for (const [name, formula] of Object.entries(formulas)) {
+      if (name.toLowerCase().includes(keyword)) {
+        const div = document.createElement('div');
+        div.className = 'formula-item';
+        div.innerHTML = `<div class="formula-name">${name}</div>
+                         <div class="formula-content">\\(${formula}\\)</div>`;
+        resultDiv.appendChild(div);
+      }
+    }
+    
+    // 数式の再レンダリング
+    if (window.MathJax) MathJax.typesetPromise();
+    
+    if (resultDiv.innerHTML === "") {
+      resultDiv.textContent = "該当する公式が見つかりませんでした。";
+    }
+  }
+
+  document.getElementById('keyword').addEventListener("keypress", (e) => {
+    if (e.key === "Enter") searchFormula();
+  });
+</script>
+
+</body>
+</html>
